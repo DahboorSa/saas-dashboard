@@ -27,14 +27,6 @@ function getPlanDesc(plan: Plan) {
   return `${calls} · ${webhooks} · ${members}`;
 }
 
-function toSlug(value: string) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
 export default function RegisterPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -100,8 +92,6 @@ export default function RegisterPage() {
         setAPIError('Registration failed. Please try again.');
       });
   };
-
-  const slug = toSlug(orgName);
 
   return (
     <div className="min-h-screen flex items-center justify-center py-10">
@@ -201,12 +191,6 @@ export default function RegisterPage() {
               }
               aria-invalid={!!error.orgName}
             />
-            {slug && (
-              <p className="text-xs text-muted-foreground">
-                Slug: <span className="font-mono text-foreground">{slug}</span>{' '}
-                · auto-generated, editable later
-              </p>
-            )}
             {error.orgName && (
               <p className="text-sm text-destructive">{error.orgName}</p>
             )}

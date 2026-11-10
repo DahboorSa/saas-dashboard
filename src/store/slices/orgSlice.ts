@@ -5,7 +5,6 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 export type OrgData = {
   id: string;
   name: string;
-  slug: string;
   contactEmail: string;
   plan: Plan;
   paymentStatus: string;

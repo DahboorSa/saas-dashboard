@@ -15,8 +15,6 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
-// --- 401 / silent-refresh interceptor ---
-
 let isRefreshing = false;
 let pendingQueue: Array<{
   resolve: (token: string) => void;
@@ -35,7 +33,6 @@ apiClient.interceptors.response.use(
   async (error) => {
     const original = error.config;
 
-    // Skip the interceptor for the refresh endpoint itself, and for already-retried requests
     if (
       error.response?.status !== 401 ||
       original._retry ||
@@ -71,8 +68,6 @@ apiClient.interceptors.response.use(
     }
   },
 );
-
-// --- Exported API functions ---
 
 export async function refreshSession(): Promise<string> {
   // withCredentials is set on the instance — httpOnly cookie is sent automatically

@@ -11,38 +11,6 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
-interface Member {
-  id: string;
-  firstName: string;
-  lastName: string;
-  userName: string;
-  role: string;
-  email: string;
-  isVerified: boolean;
-  isActive: boolean;
-}
-
-const AVATAR_HUES = [50, 280, 160, 30, 220, 110, 200, 340, 80, 260];
-
-function avatarColor(id: string): string {
-  const hue = AVATAR_HUES[id.charCodeAt(0) % AVATAR_HUES.length];
-  return `oklch(0.55 0.13 ${hue})`;
-}
-
-function getInitials(m: Member): string {
-  const f = m.firstName?.trim();
-  const l = m.lastName?.trim();
-  if (f && l) return `${f[0]}${l[0]}`.toUpperCase();
-  return m.userName.slice(0, 2).toUpperCase();
-}
-
-function getDisplayName(m: Member): string {
-  const f = m.firstName?.trim();
-  const l = m.lastName?.trim();
-  if (f || l) return `${f} ${l}`.trim();
-  return m.userName;
-}
-
 function RoleBadge({ role }: { role: string }) {
   const base =
     'inline-flex items-center rounded-md px-2 py-0.5 text-[10.5px] font-semibold font-mono tracking-wide uppercase';
@@ -99,7 +67,7 @@ export default function MembersPage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const filtered = members.filter((m) => {
-    const name = getDisplayName(m).toLowerCase();
+    const name = `${m.firstName ?? ''} ${m.lastName ?? ''}`.toLowerCase();
     const matchSearch =
       !search ||
       name.includes(search.toLowerCase()) ||
@@ -124,10 +92,6 @@ export default function MembersPage() {
             {loading
               ? 'Loading…'
               : `${members.length} member${members.length !== 1 ? 's' : ''}`}
-            {' · '}
-            <span className="font-mono text-xs">
-              GET /organizations/members
-            </span>
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -192,7 +156,6 @@ export default function MembersPage() {
               <th className="px-4 py-3 text-left">Role</th>
               <th className="px-4 py-3 text-left">Status</th>
               <th className="px-4 py-3 text-left">Verified</th>
-              <th className="px-4 py-3 text-left">Username</th>
               <th className="w-10 px-4 py-3" />
             </tr>
           </thead>
@@ -200,7 +163,7 @@ export default function MembersPage() {
             {loading && (
               <tr>
                 <td
-                  colSpan={7}
+                  colSpan={6}
                   className="px-4 py-8 text-center text-sm text-gray-400"
                 >
                   Loading members…
@@ -210,7 +173,7 @@ export default function MembersPage() {
             {!loading && filtered.length === 0 && (
               <tr>
                 <td
-                  colSpan={7}
+                  colSpan={6}
                   className="px-4 py-8 text-center text-sm text-gray-400"
                 >
                   No members match your filters.
@@ -226,20 +189,12 @@ export default function MembersPage() {
                   <input type="checkbox" className="rounded" />
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className="size-8 rounded-full flex items-center justify-center text-white text-[11px] font-semibold shrink-0"
-                      style={{ background: avatarColor(member.id) }}
-                    >
-                      {getInitials(member)}
+                  <div>
+                    <div className="font-medium text-gray-900">
+                      {member.firstName} {member.lastName}
                     </div>
-                    <div>
-                      <div className="font-medium text-gray-900">
-                        {getDisplayName(member)}
-                      </div>
-                      <div className="text-[11px] text-gray-400 font-mono">
-                        {member.email}
-                      </div>
+                    <div className="text-[11px] text-gray-400 font-mono">
+                      {member.email}
                     </div>
                   </div>
                 </td>
@@ -251,9 +206,6 @@ export default function MembersPage() {
                 </td>
                 <td className="px-4 py-3">
                   <VerifiedIcon isVerified={member.isVerified} />
-                </td>
-                <td className="px-4 py-3 font-mono text-xs text-gray-500">
-                  {member.userName}
                 </td>
                 <td className="px-4 py-3">
                   <Button variant="ghost" size="icon-sm">

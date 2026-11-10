@@ -16,8 +16,6 @@ function decodeToken(token: string): AuthUser {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-
-  // On mount: attempt silent session restore via httpOnly cookie
   useEffect(() => {
     refreshSession()
       .then((accessToken) => {
@@ -36,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function logout() {
-    logoutApi().catch(() => {}); // fire-and-forget — backend clears the cookie
+    logoutApi().catch(() => {});
     tokenStore.clear();
     setUser(null);
   }

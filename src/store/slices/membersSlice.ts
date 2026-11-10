@@ -5,7 +5,6 @@ export type Member = {
   id: string;
   firstName: string;
   lastName: string;
-  userName: string;
   role: string;
   email: string;
   isVerified: boolean;
